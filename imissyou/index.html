@@ -104,20 +104,6 @@
         #next-btn:active {
             transform: translateX(-50%) scale(0.9);
         }
-
-        #audio-test-btn {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            padding: 10px 15px;
-            background-color: rgba(255, 100, 100, 0.8);
-            color: #ffffff;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            z-index: 100;
-        }
     </style>
 </head>
 <body>
@@ -140,8 +126,6 @@
     </div>
 
     <button id="next-btn">→</button>
-
-    <button id="audio-test-btn">Test Audio</button>
 
     <script>
         function createStars() {
@@ -315,7 +299,6 @@
 
         const lines = document.querySelectorAll('.lyric-line');
         const nextBtn = document.getElementById('next-btn');
-        const audioTestBtn = document.getElementById('audio-test-btn');
         let currentIndex = -1;
 
         // Audio handling for mobile compatibility
@@ -336,15 +319,6 @@
         // Unmute on any user interaction (mobile friendly)
         ['click', 'touchstart', 'keydown'].forEach(event => {
             document.addEventListener(event, unmuteAudio);
-        });
-
-        // Test button for audio debugging
-        audioTestBtn.addEventListener('click', () => {
-            console.log('Test button clicked');
-            console.log('Audio element:', bgMusic);
-            console.log('Audio muted:', bgMusic.muted);
-            console.log('Audio paused:', bgMusic.paused);
-            unmuteAudio();
         });
 
         nextBtn.addEventListener('click', () => {
