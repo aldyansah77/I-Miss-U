@@ -104,11 +104,25 @@
         #next-btn:active {
             transform: translateX(-50%) scale(0.9);
         }
+
+        #audio-test-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 15px;
+            background-color: rgba(255, 100, 100, 0.8);
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            z-index: 100;
+        }
     </style>
 </head>
 <body>
 
-    <audio id="bgMusic" loop>
+    <audio id="bgMusic" loop autoplay muted playsinline>
         <source src="music.mp3" type="audio/mpeg">
     </audio>
 
@@ -126,6 +140,8 @@
     </div>
 
     <button id="next-btn">→</button>
+
+    <button id="audio-test-btn">Test Audio</button>
 
     <script>
         function createStars() {
@@ -299,24 +315,37 @@
 
         const lines = document.querySelectorAll('.lyric-line');
         const nextBtn = document.getElementById('next-btn');
+        const audioTestBtn = document.getElementById('audio-test-btn');
         let currentIndex = -1;
 
-        // Audio handling
+        // Audio handling for mobile compatibility
         const bgMusic = document.getElementById('bgMusic');
-        let musicStarted = false;
+        let audioUnmuted = false;
 
-        function startMusic() {
-            if (!musicStarted) {
+        function unmuteAudio() {
+            if (!audioUnmuted && bgMusic) {
                 bgMusic.muted = false;
-                bgMusic.play().catch(err => console.log('Audio play failed:', err));
-                musicStarted = true;
+                bgMusic.play().catch(err => {
+                    console.log('Audio error:', err);
+                });
+                audioUnmuted = true;
+                console.log('Audio unmuted and playing');
             }
         }
 
-        // Start music on first user interaction
-        document.addEventListener('click', startMusic, { once: true });
-        document.addEventListener('keydown', startMusic, { once: true });
-        document.addEventListener('touchstart', startMusic, { once: true });
+        // Unmute on any user interaction (mobile friendly)
+        ['click', 'touchstart', 'keydown'].forEach(event => {
+            document.addEventListener(event, unmuteAudio);
+        });
+
+        // Test button for audio debugging
+        audioTestBtn.addEventListener('click', () => {
+            console.log('Test button clicked');
+            console.log('Audio element:', bgMusic);
+            console.log('Audio muted:', bgMusic.muted);
+            console.log('Audio paused:', bgMusic.paused);
+            unmuteAudio();
+        });
 
         nextBtn.addEventListener('click', () => {
             launch();
